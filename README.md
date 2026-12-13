@@ -43,9 +43,13 @@ GitHub 新建一个仓库（Public 免费无限量；Private 每月 2000 分钟�
 
 ```
 push.py
-.github/workflows/daily.yml
-.github/workflows/weekly.yml
+README.md
+.github/workflows/push.yml
 ```
+
+只有一个 workflow 文件，里面用两条 cron 区分每日和每周，靠 `github.event.schedule` 判断该跑哪个任务。
+
+> 注意：创建 `.github/workflows/` 下的文件，你的 Personal Access Token 需要带 `workflow` scope，否则 API 和 git push 都会被拒（403 / 404）。在网页上手动创建不受此限制。
 
 ### 4. 配置密钥
 
@@ -67,7 +71,7 @@ push.py
 
 ### 5. 测试
 
-仓库 → Actions → 左侧选「政治理论·每日积累」→ 右侧 Run workflow。
+仓库 → Actions → 左侧选「政治理论备考推送」→ 右侧 Run workflow（手动触发跑「每日积累」）。
 
 约 30 秒后微信应该收到一条。没收到看下面排查。
 
